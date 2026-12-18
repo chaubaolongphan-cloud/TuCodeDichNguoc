@@ -7,451 +7,182 @@
   <style>
     * { box-sizing: border-box; }
     body {
-      margin: 0;
-      min-height: 100vh;
-      padding: 18px;
-      color: #d8dee9;
+      margin: 0; min-height: 100vh; padding: 16px; color: #d8dee9;
       font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      background:
-        repeating-linear-gradient(90deg, rgba(255,255,255,0.014) 0px, rgba(255,255,255,0.014) 1px, transparent 1px, transparent 3px),
-        radial-gradient(circle at 50% 0%, #262c36 0%, #12151a 55%, #090b0e 100%);
+      background: radial-gradient(circle at 50% 0%, #262c36 0%, #12151a 55%, #090b0e 100%);
     }
-
     .instrument {
-      max-width: 1220px;
-      margin: 0 auto;
-      position: relative;
-      border-radius: 10px;
-      padding: 20px 24px 22px;
+      max-width: 1180px; margin: 0 auto; position: relative; border-radius: 10px; padding: 20px 22px;
       background:
-        repeating-linear-gradient(0deg, rgba(255,255,255,0.022) 0px, rgba(255,255,255,0.022) 1px, rgba(0,0,0,0.04) 1px, rgba(0,0,0,0.04) 2px),
-        linear-gradient(180deg, #3c424c 0%, #2b3038 14%, #23272e 88%, #1a1d22 100%);
+        repeating-linear-gradient(0deg, rgba(255,255,255,0.02) 0 1px, rgba(0,0,0,0.04) 1px 2px),
+        linear-gradient(180deg, #3c424c 0%, #2a2f37 16%, #22262d 88%, #191c21 100%);
       border: 1px solid #596270;
-      box-shadow:
-        inset 0 2px 1px rgba(255,255,255,0.24),
-        inset 0 -3px 6px rgba(0,0,0,0.72),
-        0 26px 60px rgba(0,0,0,0.78);
+      box-shadow: inset 0 2px 1px rgba(255,255,255,0.22), 0 24px 56px rgba(0,0,0,0.78);
     }
-
     .screw {
-      position: absolute;
-      width: 13px;
-      height: 13px;
-      border-radius: 50%;
-      background: radial-gradient(circle at 32% 30%, #e5e7eb 0%, #7c8594 48%, #1f242c 100%);
+      position: absolute; width: 12px; height: 12px; border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #e5e7eb, #6b7280 55%, #1f242c);
       box-shadow: inset 0 1px 1px rgba(255,255,255,0.6), 0 1px 2px rgba(0,0,0,0.85);
     }
-    .screw::after {
-      content: "";
-      position: absolute;
-      inset: 3px;
-      border-radius: 2px;
-      background: #14171c;
-      clip-path: polygon(25% 5%, 75% 5%, 100% 50%, 75% 95%, 25% 95%, 0% 50%);
+    .s1 { top: 9px; left: 9px; } .s2 { top: 9px; right: 9px; }
+    .s3 { bottom: 9px; left: 9px; } .s4 { bottom: 9px; right: 9px; }
+    .top {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+      padding: 0 12px 12px; border-bottom: 2px solid #14171c; margin-bottom: 12px;
     }
-    .s-tl { top: 9px; left: 9px; }
-    .s-tr { top: 9px; right: 9px; }
-    .s-bl { bottom: 9px; left: 9px; }
-    .s-br { bottom: 9px; right: 9px; }
-
-    .faceplate-top {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      padding: 2px 14px 12px;
-      border-bottom: 2px solid #14171c;
-      box-shadow: 0 1px 0 rgba(255,255,255,0.1);
-      margin-bottom: 14px;
+    .brand { font-size: 1.02rem; font-weight: 900; letter-spacing: 2px; color: #f1f5f9; }
+    .model {
+      font-family: ui-monospace, monospace; font-size: 0.76rem; color: #fbbf24;
+      background: #14171c; border: 1px solid #434c5e; padding: 2px 8px; border-radius: 3px; margin-left: 8px;
     }
-
-    .brand-plate {
-      display: flex;
-      align-items: baseline;
-      gap: 12px;
-      flex-wrap: wrap;
+    .row-btns { display: flex; flex-wrap: wrap; gap: 6px; }
+    .keys {
+      display: flex; flex-wrap: wrap; gap: 6px; padding: 8px; margin-bottom: 12px;
+      background: #16191f; border-radius: 6px; box-shadow: inset 0 3px 7px rgba(0,0,0,0.85);
     }
-    .brand-name {
-      font-size: 1.05rem;
-      font-weight: 900;
-      letter-spacing: 2.2px;
-      color: #f1f5f9;
-      text-transform: uppercase;
-      text-shadow: 0 -1px 0 rgba(0,0,0,0.9), 0 1px 0 rgba(255,255,255,0.14);
+    .btn {
+      position: relative; cursor: pointer; color: #e5e7eb; font-size: 0.75rem; font-weight: 700;
+      padding: 7px 10px 7px 21px; border-radius: 4px; border: 1px solid #101216; border-top-color: #6b7280;
+      background: linear-gradient(180deg, #4b525e, #333841 50%, #24282f);
+      box-shadow: 0 3px 0 #101216, 0 4px 6px rgba(0,0,0,0.6);
     }
-    .brand-model {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.78rem;
-      letter-spacing: 1px;
-      color: #fbbf24;
-      background: #14171c;
-      border: 1px solid #434c5e;
-      padding: 2px 8px;
-      border-radius: 3px;
-      box-shadow: inset 0 1px 3px rgba(0,0,0,0.9);
+    .btn::before {
+      content: ""; position: absolute; left: 7px; top: 50%; width: 7px; height: 7px; margin-top: -3.5px;
+      border-radius: 50%; background: #2b1d12;
     }
-
-    .key-bank {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      padding: 8px 10px;
-      margin-bottom: 14px;
-      background: #171a20;
-      border-radius: 6px;
-      border: 1px solid #0e1014;
-      box-shadow: inset 0 3px 7px rgba(0,0,0,0.85), 0 1px 0 rgba(255,255,255,0.08);
-    }
-
-    .hw-btn {
-      position: relative;
-      cursor: pointer;
-      color: #e5e7eb;
-      font-size: 0.76rem;
-      font-weight: 700;
-      letter-spacing: 0.4px;
-      padding: 8px 11px 8px 22px;
-      border-radius: 4px;
-      border: 1px solid #101216;
-      border-top-color: #6b7280;
-      background: linear-gradient(180deg, #4b525e 0%, #343942 48%, #252930 100%);
-      box-shadow: 0 3px 0 #111318, 0 4px 7px rgba(0,0,0,0.65), inset 0 1px 0 rgba(255,255,255,0.22);
-      transition: transform 0.05s ease, box-shadow 0.05s ease;
-    }
-    .hw-btn::before {
-      content: "";
-      position: absolute;
-      left: 8px;
-      top: 50%;
-      width: 7px;
-      height: 7px;
-      margin-top: -3.5px;
-      border-radius: 50%;
-      background: #2b1d12;
-      box-shadow: inset 0 1px 2px rgba(0,0,0,0.9);
-    }
-    .hw-btn.selected::before,
-    .hw-btn.active::before {
-      background: #34d399;
-      box-shadow: 0 0 7px #10b981, inset 0 1px 1px #d1fae5;
-    }
-    .hw-btn.load-on::before {
-      background: #fb923c;
-      box-shadow: 0 0 8px #f97316, inset 0 1px 1px #ffedd5;
-    }
-    .hw-btn:active {
-      transform: translateY(2px);
-      box-shadow: 0 1px 0 #111318, 0 2px 3px rgba(0,0,0,0.6);
-    }
-
-    .switch-bank {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: 365px 1fr;
-      gap: 16px;
-    }
-    @media (max-width: 920px) {
-      .grid { grid-template-columns: 1fr; }
-    }
-
+    .btn.on::before { background: #34d399; box-shadow: 0 0 7px #10b981; }
+    .btn.hot::before { background: #fb923c; box-shadow: 0 0 8px #f97316; }
+    .btn:active { transform: translateY(2px); box-shadow: 0 1px 0 #101216; }
+    .grid { display: grid; grid-template-columns: 350px 1fr; gap: 14px; }
+    @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
     .bay {
-      border-radius: 7px;
-      padding: 14px;
-      background: linear-gradient(180deg, #21252c 0%, #191c22 100%);
-      border: 1px solid #0d0f13;
-      box-shadow:
-        inset 0 2px 6px rgba(0,0,0,0.85),
-        0 1px 0 rgba(255,255,255,0.09);
+      border-radius: 7px; padding: 13px; background: linear-gradient(180deg, #21252c, #181b21);
+      border: 1px solid #0d0f13; box-shadow: inset 0 2px 6px rgba(0,0,0,0.85);
     }
-
-    .bay-title {
-      font-size: 0.72rem;
-      font-weight: 800;
-      letter-spacing: 1.4px;
-      text-transform: uppercase;
-      color: #9ca3af;
-      padding-bottom: 7px;
-      margin: 0 0 12px;
-      border-bottom: 1px solid #303641;
-      text-shadow: 0 -1px 0 #000;
+    .title {
+      font-size: 0.71rem; font-weight: 800; letter-spacing: 1.3px; color: #9ca3af;
+      padding-bottom: 6px; margin: 0 0 10px; border-bottom: 1px solid #303641;
     }
-
-    .field { margin-bottom: 11px; }
+    .field { margin-bottom: 10px; }
     label {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.74rem;
-      font-weight: 700;
-      letter-spacing: 0.4px;
-      text-transform: uppercase;
-      color: #a8b1bf;
-      margin-bottom: 5px;
+      display: flex; justify-content: space-between; font-size: 0.73rem; font-weight: 700;
+      color: #a8b1bf; margin-bottom: 4px; text-transform: uppercase;
     }
     label strong {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      color: #67e8f9;
-      background: #0d1318;
-      border: 1px solid #2b3a42;
-      padding: 1px 6px;
-      border-radius: 3px;
+      font-family: ui-monospace, monospace; color: #67e8f9; background: #0d1318;
+      border: 1px solid #2b3a42; padding: 1px 6px; border-radius: 3px;
     }
-
     select, input[type="number"] {
-      width: 100%;
-      color: #e5e7eb;
-      background: linear-gradient(180deg, #101318 0%, #191e26 100%);
-      border: 1px solid #090b0e;
-      border-bottom-color: #4b5563;
-      border-radius: 4px;
-      padding: 8px 10px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      box-shadow: inset 0 2px 5px rgba(0,0,0,0.85);
+      width: 100%; color: #e5e7eb; background: #12161c; border: 1px solid #090b0e;
+      border-bottom-color: #4b5563; border-radius: 4px; padding: 7px 9px; font-size: 0.84rem;
     }
-
-    input[type="range"] {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 100%;
-      height: 22px;
-      background: transparent;
-      cursor: pointer;
-    }
-    input[type="range"]::-webkit-slider-runnable-track {
-      height: 6px;
-      border-radius: 3px;
-      background: #090b0e;
-      border: 1px solid #374151;
-      box-shadow: inset 0 2px 4px rgba(0,0,0,0.95);
-    }
-    input[type="range"]::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      width: 18px;
-      height: 20px;
-      margin-top: -8px;
-      border-radius: 3px;
-      border: 1px solid #111827;
-      background: repeating-linear-gradient(90deg, #cbd5e1 0px, #cbd5e1 2px, #64748b 2px, #64748b 4px);
-      box-shadow: 0 2px 4px rgba(0,0,0,0.85), inset 0 1px 0 #fff;
-    }
-
-    .row-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-
+    input[type="range"] { width: 100%; cursor: pointer; accent-color: #38bdf8; }
+    .two { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .chamber {
-      position: relative;
-      border-radius: 6px;
-      border: 2px solid #0b0d11;
+      position: relative; border-radius: 6px; border: 2px solid #0b0d11; overflow: hidden; margin-bottom: 12px;
       background: radial-gradient(circle at 50% 34%, #1f2b3d 0%, #090e16 68%, #04060a 100%);
-      overflow: hidden;
-      margin-bottom: 13px;
-      box-shadow:
-        inset 0 0 36px rgba(0,0,0,0.92),
-        0 1px 0 rgba(255,255,255,0.12);
+      box-shadow: inset 0 0 34px rgba(0,0,0,0.92);
     }
-    .chamber::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      background: linear-gradient(125deg, rgba(255,255,255,0.055) 0%, rgba(255,255,255,0) 36%, rgba(255,255,255,0.025) 100%);
-    }
-
-    #batteryCanvas {
-      display: block;
-      width: 100%;
-      height: 410px;
-      cursor: grab;
-      touch-action: none;
-    }
+    #batteryCanvas { display: block; width: 100%; height: 400px; cursor: grab; touch-action: none; }
     #batteryCanvas:active { cursor: grabbing; }
-
     .hud {
-      position: absolute;
-      top: 10px;
-      left: 12px;
-      right: 12px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      pointer-events: none;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.74rem;
-      color: #a5f3fc;
+      position: absolute; top: 9px; left: 11px; right: 11px; display: flex; justify-content: space-between;
+      pointer-events: none; font-family: ui-monospace, monospace; font-size: 0.73rem; color: #a5f3fc;
     }
     .pill {
-      background: rgba(5, 10, 14, 0.82);
-      border: 1px solid rgba(103, 232, 249, 0.35);
-      border-radius: 3px;
-      padding: 3px 9px;
-      text-shadow: 0 0 6px rgba(34, 211, 238, 0.45);
+      background: rgba(5,10,14,0.82); border: 1px solid rgba(103,232,249,0.35);
+      border-radius: 3px; padding: 3px 8px;
     }
-
-    .vfd-bank {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 9px;
-      margin-bottom: 11px;
-    }
-    @media (max-width: 720px) {
-      .vfd-bank { grid-template-columns: repeat(2, 1fr); }
-    }
+    .vfds { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 10px; }
+    @media (max-width: 700px) { .vfds { grid-template-columns: repeat(2, 1fr); } }
     .vfd {
-      position: relative;
-      padding: 9px 11px;
-      border-radius: 4px;
-      background: linear-gradient(180deg, #061114 0%, #091a1d 100%);
-      border: 2px solid #0a0c10;
-      box-shadow:
-        inset 0 2px 8px rgba(0,0,0,0.95),
-        0 1px 0 rgba(255,255,255,0.1);
+      padding: 8px 10px; border-radius: 4px; background: linear-gradient(180deg, #061114, #091a1d);
+      border: 2px solid #0a0c10; box-shadow: inset 0 2px 7px rgba(0,0,0,0.95);
+      font-family: ui-monospace, monospace;
     }
-    .vfd .k {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.67rem;
-      letter-spacing: 0.8px;
-      color: #5eead4;
-      opacity: 0.72;
-      text-transform: uppercase;
-    }
-    .vfd .v {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 1.08rem;
-      font-weight: 800;
-      margin-top: 3px;
-      color: #67e8f9;
-      text-shadow: 0 0 9px rgba(34, 211, 238, 0.55);
-    }
-
+    .vfd .k { font-size: 0.65rem; color: #5eead4; opacity: 0.72; }
+    .vfd .v { font-size: 1.04rem; font-weight: 800; margin-top: 2px; color: #67e8f9; text-shadow: 0 0 8px rgba(34,211,238,0.5); }
     .status {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 9px 12px;
-      border-radius: 4px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.8rem;
-      line-height: 1.38;
-      background: #0c1015;
-      border: 1px solid #05070a;
-      box-shadow: inset 0 2px 6px rgba(0,0,0,0.9), 0 1px 0 rgba(255,255,255,0.08);
+      display: flex; align-items: center; gap: 9px; padding: 8px 11px; border-radius: 4px;
+      font-family: ui-monospace, monospace; font-size: 0.78rem; background: #0c1015;
+      box-shadow: inset 0 2px 6px rgba(0,0,0,0.9);
     }
-    .status::before {
-      content: "";
-      flex-shrink: 0;
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
+    .status::before { content: ""; width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
+    .status.ok { color: #86efac; } .status.ok::before { background: #22c55e; box-shadow: 0 0 8px #22c55e; }
+    .status.warn { color: #fde68a; } .status.warn::before { background: #f59e0b; box-shadow: 0 0 8px #f59e0b; }
+    .status.danger { color: #fecaca; } .status.danger::before { background: #ef4444; box-shadow: 0 0 9px #ef4444; }
+    .slot { height: 7px; border-radius: 4px; background: #07080b; border-bottom: 1px solid #4b5563; margin-bottom: 4px; }
+    .paper {
+      display: grid; gap: 6px; max-height: 138px; overflow-y: auto; padding: 8px;
+      background: #e5e2d9; color: #1f2937; font-family: ui-monospace, monospace; font-size: 0.73rem;
+      border-radius: 2px 2px 4px 4px; box-shadow: inset 0 4px 7px rgba(0,0,0,0.22);
     }
-    .status.ok { color: #86efac; }
-    .status.ok::before { background: #22c55e; box-shadow: 0 0 9px #22c55e; }
-    .status.warn { color: #fde68a; }
-    .status.warn::before { background: #f59e0b; box-shadow: 0 0 9px #f59e0b; }
-.status.danger { color: #fecaca; }
-.status.danger::before { background: #ef4444; box-shadow: 0 0 10px #ef4444; }
-.printer-slot {
-height: 8px;
-border-radius: 4px;
-background: #07080b;
-border-bottom: 1px solid #4b5563;
-margin-bottom: 4px;
-}
-.saved-list {
-display: grid;
-gap: 6px;
-max-height: 148px;
-overflow-y: auto;
-padding: 8px;
-border-radius: 2px 2px 4px 4px;
-background: #e5e2d9;
-color: #1f2937;
-font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-box-shadow: inset 0 5px 8px rgba(0,0,0,0.22);
-}
-.saved-item {
-display: flex;
-justify-content: space-between;
-align-items: center;
-gap: 8px;
-font-size: 0.74rem;
-padding-bottom: 6px;
-border-bottom: 1px dashed #9ca3af;
-}
-.saved-item:last-child { border-bottom: none; padding-bottom: 0; }
-.paper-del {
-cursor: pointer;
-border: 1px solid #6b7280;
-background: #d6d3c9;
-color: #111827;
-font-family: inherit;
-font-size: 0.7rem;
-font-weight: 700;
-padding: 2px 7px;
-border-radius: 2px;
-}
+    .paper-row {
+      display: flex; justify-content: space-between; align-items: center; gap: 6px;
+      padding-bottom: 5px; border-bottom: 1px dashed #9ca3af;
+    }
+    .paper-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .del { cursor: pointer; border: 1px solid #6b7280; background: #d6d3c9; font-size: 0.68rem; font-weight: 700; padding: 2px 6px; }
+  </style>
+</head>
+<body>
+  <div class="instrument">
+    <div class="screw s1"></div><div class="screw s2"></div>
+    <div class="screw s3"></div><div class="screw s4"></div>
 
+    <div class="top">
+      <div>
+        <span class="brand">CELL-LAB ANALYZER</span>
+        <span class="model">MODEL BL-21700D</span>
+      </div>
+      <div class="row-btns">
+        <button id="openBtn" type="button" class="btn">MỞ VỎ XEM LÕI</button>
+        <button id="spinBtn" type="button" class="btn">TỰ XOAY</button>
+        <button id="loadBtn" type="button" class="btn">BẬT XẢ TẢI</button>
+        <button id="saveBtn" type="button" class="btn">IN PHIẾU MẪU</button>
+      </div>
+    </div>
 
+    <div class="keys">
+      <button type="button" class="btn" data-preset="zincCarbon">R6 Zn-C 1.5V</button>
+      <button type="button" class="btn" data-preset="alkaline">LR6 ALKALINE 1.5V</button>
+      <button type="button" class="btn" data-preset="nimh">HR6 Ni-MH 1.2V</button>
+      <button type="button" class="btn" data-preset="lfp">IFR32700 LFP 3.2V</button>
+      <button type="button" class="btn on" data-preset="nmc">INR21700 NMC 3.7V</button>
+      <button type="button" class="btn" data-preset="solid">SSB21700 RẮN 3.84V</button>
+    </div>
 
+    <div class="grid">
+      <div class="bay">
+        <div class="title">CH 1 · VẬT LIỆU &amp; GHÉP PACK</div>
+        <div class="field"><label for="anode">Cực âm (Anode)</label><select id="anode"></select></div>
+        <div class="field"><label for="electrolyte">Chất điện phân</label><select id="electrolyte"></select></div>
+        <div class="field"><label for="cathode">Cực dương (Cathode)</label><select id="cathode"></select></div>
+        <div class="two">
+          <div class="field"><label for="series">Nối tiếp (S)</label><input id="series" type="number" min="1" max="10000" value="1" /></div>
+          <div class="field"><label for="parallel">Song song (P)</label><input id="parallel" type="number" min="1" max="10000" value="1" /></div>
+        </div>
+        <div class="field">
+          <label for="mass"><span>Khối lượng cell</span><strong id="massLabel">68 g</strong></label>
+          <input id="mass" type="range" min="15" max="300" step="1" value="68" />
+        </div>
+        <div class="field">
+          <label for="load"><span>Dòng xả mỗi nhánh P</span><strong id="loadLabel">3.0 A</strong></label>
+          <input id="load" type="range" min="0.1" max="25" step="0.1" value="3.0" />
+        </div>
+        <div class="title" style="margin-top:12px; margin-bottom:6px;">BĂNG IN NHIỆT · MẪU ĐÃ LƯU</div>
+        <div class="slot"></div>
+        <div class="paper" id="savedList"><div>-- CHƯA CÓ BẢN GHI. BẤM "IN PHIẾU MẪU" --</div></div>
+      </div>
 
-
-
-
-CELL-LAB ANALYZER
-MODEL BL-21700D
-
-
-MỞ VỎ XEM LÕI
-TỰ XOAY
-BẬT XẢ TẢI
-IN PHIẾU MẪU
-
-R6 Zn-C 1.5V
-LR6 ALKALINE 1.5V
-HR6 Ni-MH 1.2V
-IFR32700 LFP 3.2V
-INR21700 NMC 3.7V
-SSB21700 RẮN 3.84V
-CH 1 · VẬT LIỆU & GHÉP PACK
-Cực âm (Anode)
-Chất điện phân
-Cực dương (Cathode)
-Nối tiếp (S)
-Song song (P)
-BĂNG IN NHIỆT · MẪU ĐÃ LƯU
-
-
-
--- CHƯA CÓ BẢN GHI. BẤM "IN PHIẾU MẪU" --
-
-INR21700-50S
-1S1P · 1 cell
-
-
-CH1 · VOLTAGE
--
-
-
-CH2 · CAPACITY
--
-
-
-CH3 · ENERGY
--
-
-
-CH4 · CASE TEMP
--
-
--
+      <div class="bay">
+        <div class="chamber">
+          <div class="hud">
+            <span class="pill" id="hudModel">INR21700-50S</span>
+            <span class="pill" id="hudPack">1S1P · 1 cell</span>
+          </div>
+          <script>
+          
 
 var ANODES = {
 zn: { name: "Kẽm (Zn)", short: "Zn", potential: -0.76, family: "aqueous", capFactor: 0.75 },
@@ -467,11 +198,11 @@ lipf6: { name: "Dung môi hữu cơ LiPF6", short: "LiPF6", family: "lithium", e
 solidCeramic: { name: "Gốm thể rắn LLZO", short: "LLZO", family: "lithium", esr: 0.058 }
 };
 var CATHODES = {
-mno2_c: { name: "MnO2 + Bột than", short: "Zn-C", potential: 0.74, family: "aqueous", whKg: 65, sleeveTop: "#1d4ed8", sleeveBot: "#1e3a8a", band: "#e2e8f0", code: "R6 AA HEAVY DUTY" },
-mno2_alk: { name: "MnO2 tinh khiết (Alkaline)", short: "ALK", potential: 0.76, family: "alkaline", whKg: 115, sleeveTop: "#b45309", sleeveBot: "#111827", band: "#f59e0b", code: "LR6 ALKALINE" },
-niooh: { name: "Niken Oxyhydroxide (NiOOH)", short: "NiMH", potential: 0.37, family: "alkaline", whKg: 90, sleeveTop: "#047857", sleeveBot: "#064e3b", band: "#a7f3d0", code: "HR6 Ni-MH" },
-lfp: { name: "Sắt Photphat (LiFePO4)", short: "LFP", potential: 0.30, family: "lithium", whKg: 165, sleeveTop: "#0284c7", sleeveBot: "#0369a1", band: "#e0f2fe", code: "IFR32700 LiFePO4" },
-nmc: { name: "Niken Mangan Coban (NMC 811)", short: "NMC", potential: 0.80, family: "lithium", whKg: 265, sleeveTop: "#15803d", sleeveBot: "#14532d", band: "#dcfce7", code: "INR21700-50S" }
+mno2_c: { name: "MnO2 + Bột than", short: "Zn-C", potential: 0.74, family: "aqueous", whKg: 65, top: "#1d4ed8", bot: "#1e3a8a", band: "#e2e8f0", code: "R6 AA HEAVY DUTY" },
+mno2_alk: { name: "MnO2 tinh khiết (Alkaline)", short: "ALK", potential: 0.76, family: "alkaline", whKg: 115, top: "#b45309", bot: "#111827", band: "#f59e0b", code: "LR6 ALKALINE" },
+niooh: { name: "Niken Oxyhydroxide (NiOOH)", short: "NiMH", potential: 0.37, family: "alkaline", whKg: 90, top: "#047857", bot: "#064e3b", band: "#a7f3d0", code: "HR6 Ni-MH" },
+lfp: { name: "Sắt Photphat (LiFePO4)", short: "LFP", potential: 0.30, family: "lithium", whKg: 165, top: "#0284c7", bot: "#0369a1", band: "#e0f2fe", code: "IFR32700 LiFePO4" },
+nmc: { name: "Niken Mangan Coban (NMC 811)", short: "NMC", potential: 0.80, family: "lithium", whKg: 265, top: "#15803d", bot: "#14532d", band: "#dcfce7", code: "INR21700-50S" }
 };
 var PRESETS = {
 zincCarbon: { anode: "zn", electrolyte: "nh4cl", cathode: "mno2_c", s: 1, p: 1, mass: 18 },
@@ -481,210 +212,117 @@ lfp: { anode: "graphite", electrolyte: "lipf6", cathode: "lfp", s: 1, p: 1, mass
 nmc: { anode: "graphite", electrolyte: "lipf6", cathode: "nmc", s: 1, p: 1, mass: 68 },
 solid: { anode: "liMetal", electrolyte: "solidCeramic", cathode: "nmc", s: 1, p: 1, mass: 62 }
 };
-function getEl(id) {
-return document.getElementById(id);
-}
+function getEl(id) { return document.getElementById(id); }
 function fillSelect(el, dict) {
 el.innerHTML = "";
 Object.keys(dict).forEach(function (k) {
-var opt = document.createElement("option");
-opt.value = k;
-opt.textContent = dict[k].name;
-el.appendChild(opt);
+var o = document.createElement("option");
+o.value = k; o.textContent = dict[k].name; el.appendChild(o);
 });
 }
 fillSelect(getEl("anode"), ANODES);
 fillSelect(getEl("electrolyte"), ELECTROLYTES);
 fillSelect(getEl("cathode"), CATHODES);
 var savedPacks = new Array();
-var loadActive = false;
-var opened = false;
-var openLerp = 0;
-var autoSpin = false;
-var spinAngle = 0.0;
-var tilt = 0.25;
-var dragging = false;
-var lastX = 0;
-var lastY = 0;
-function formatEnergy(wh) {
-if (wh >= 1000000) return (wh / 1000000).toFixed(2) + " MWh";
-if (wh >= 1000) return (wh / 1000).toFixed(2) + " kWh";
-return wh.toFixed(1) + " Wh";
-}
-function formatVoltage(v) {
-if (v >= 1000) return (v / 1000).toFixed(2) + " kV";
-return v.toFixed(2) + " V";
+var loadActive = false, opened = false, openLerp = 0, autoSpin = false;
+var spinAngle = 0, tilt = 0.25, dragging = false, lastX = 0, lastY = 0;
+function fmtV(v) { return v >= 1000 ? (v / 1000).toFixed(2) + " kV" : v.toFixed(2) + " V"; }
+function fmtWh(w) {
+if (w >= 1000000) return (w / 1000000).toFixed(2) + " MWh";
+return w >= 1000 ? (w / 1000).toFixed(2) + " kWh" : w.toFixed(1) + " Wh";
 }
 function computeState() {
-var a = ANODES[getEl("anode").value];
-var e = ELECTROLYTES[getEl("electrolyte").value];
-var c = CATHODES[getEl("cathode").value];
+var aId = getEl("anode").value, eId = getEl("electrolyte").value, cId = getEl("cathode").value;
+var a = ANODES[aId], e = ELECTROLYTES[eId], c = CATHODES[cId];
 var s = Math.max(1, Math.min(10000, parseInt(getEl("series").value, 10) || 1));
 var p = Math.max(1, Math.min(10000, parseInt(getEl("parallel").value, 10) || 1));
-var massG = parseFloat(getEl("mass").value);
-var loadPerP = parseFloat(getEl("load").value);
+var massG = parseFloat(getEl("mass").value), loadPerP = parseFloat(getEl("load").value);
 var cellV = Math.max(0.2, Number((c.potential - a.potential).toFixed(2)));
 var isLi = a.family === "lithium" || c.family === "lithium";
-var aqueousMismatch = isLi && e.family !== "lithium";
-var nonLiOrganic = !isLi && e.family === "lithium";
-var dendriteRisk = getEl("anode").value === "liMetal" && getEl("electrolyte").value === "lipf6";
-var whKg = Math.round(c.whKg * a.capFactor * (aqueousMismatch ? 0.25 : 1));
-var cellWh = (massG / 1000) * whKg;
-var cellAh = cellWh / cellV;
-var cellMah = Math.round(cellAh * 1000);
-var packV = cellV * s;
-var packAh = cellAh * p;
-var packWh = cellWh * s * p;
+var badWater = isLi && e.family !== "lithium";
+var badOrg = !isLi && e.family === "lithium";
+var dendrite = aId === "liMetal" && eId === "lipf6";
+var whKg = Math.round(c.whKg * a.capFactor * (badWater ? 0.25 : 1));
+var cellWh = (massG / 1000) * whKg, cellAh = cellWh / cellV;
 var heatW = loadActive ? (loadPerP * loadPerP * e.esr) : 0;
-var tempC = 27 + heatW * (42 / (massG / 25)) + (dendriteRisk && loadActive ? 36 : 0) + (aqueousMismatch ? 62 : 0);
-var level = "ok";
-var msg = "PASS · HỆ HÓA HỌC ỔN ĐỊNH. KÉO CHUỘT XOAY 360° HOẶC BẬT MỞ VỎ XEM LÕI.";
-if (aqueousMismatch) {
-level = "danger";
-msg = "FAULT · ĐIỆN CỰC LITHIUM GẶP DUNG DỊCH NƯỚC GÂY PHẢN ỨNG MẠNH. ĐỔI SANG LiPF6 HOẶC LLZO.";
-} else if (dendriteRisk) {
-level = "danger";
-msg = "FAULT · Li KIM LOẠI + LiPF6 LỎNG DỄ MỌC NHÁNH DENDRITE ĐOẢN MẠCH. ĐỔI SANG LLZO.";
-} else if (nonLiOrganic) {
-level = "warn";
-msg = "WARN · ĐIỆN CỰC GỐC NƯỚC GHÉP DUNG MÔI HỮU CƠ LiPF6 LÀM TĂNG NỘI TRỞ.";
-} else if (tempC >= 70) {
-level = "danger";
-msg = "OVERTEMP " + tempC.toFixed(0) + " C · TĂNG NHÁNH SONG SONG (P) HOẶC GIẢM DÒNG XẢ.";
-} else if (tempC >= 50) {
-level = "warn";
-msg = "TEMP HIGH " + tempC.toFixed(0) + " C · NÊN CHIA TẢI THÊM NHÁNH SONG SONG.";
-}
-var codeLabel = (getEl("anode").value === "liMetal" && getEl("electrolyte").value === "solidCeramic")
-? "SSB21700 SOLID"
-: c.code;
+var tempC = 27 + heatW * (42 / (massG / 25)) + (dendrite && loadActive ? 36 : 0) + (badWater ? 62 : 0);
+var level = "ok", msg = "PASS · HỆ HÓA HỌC ỔN ĐỊNH. KÉO CHUỘT XOAY 360° HOẶC MỞ VỎ XEM LÕI.";
+if (badWater) { level = "danger"; msg = "FAULT · ĐIỆN CỰC LITHIUM GẶP DUNG DỊCH NƯỚC. ĐỔI SANG LiPF6 HOẶC LLZO."; }
+else if (dendrite) { level = "danger"; msg = "FAULT · Li KIM LOẠI + LiPF6 LỎNG DỄ MỌC DENDRITE. ĐỔI SANG LLZO."; }
+else if (badOrg) { level = "warn"; msg = "WARN · ĐIỆN CỰC GỐC NƯỚC DÙNG LiPF6 LÀM TĂNG NỘI TRỞ."; }
+else if (tempC >= 70) { level = "danger"; msg = "OVERTEMP " + tempC.toFixed(0) + " C · TĂNG NHÁNH SONG SONG (P) HOẶC GIẢM DÒNG."; }
+else if (tempC >= 50) { level = "warn"; msg = "TEMP HIGH " + tempC.toFixed(0) + " C · NÊN CHIA TẢI THÊM NHÁNH P."; }
+var codeLabel = (aId === "liMetal" && eId === "solidCeramic") ? "SSB21700 SOLID" : c.code;
 return {
-a: a,
-e: e,
-c: c,
-s: s,
-p: p,
-massG: massG,
-loadPerP: loadPerP,
-cellV: cellV,
-cellMah: cellMah,
-packV: packV,
-packAh: packAh,
-packWh: packWh,
-whKg: whKg,
-tempC: tempC,
-level: level,
-msg: msg,
-codeLabel: codeLabel
+a: a, e: e, c: c, s: s, p: p, massG: massG, loadPerP: loadPerP, cellV: cellV,
+cellMah: Math.round(cellAh * 1000), packV: cellV * s, packAh: cellAh * p,
+packWh: cellWh * s * p, whKg: whKg, tempC: tempC, level: level, msg: msg, codeLabel: codeLabel
 };
 }
 var state = computeState();
-function drawCrispQR(ctx2d, x, y, size, seedText) {
-var n = 21;
-var quiet = 2;
-var total = n + quiet * 2;
-var cell = size / total;
-ctx2d.fillStyle = "#ffffff";
-ctx2d.fillRect(x, y, size, size);
-function drawFinder(fx, fy) {
-ctx2d.fillStyle = "#0b0f17";
-ctx2d.fillRect(x + (quiet + fx) * cell, y + (quiet + fy) * cell, 7 * cell, 7 * cell);
-ctx2d.fillStyle = "#ffffff";
-ctx2d.fillRect(x + (quiet + fx + 1) * cell, y + (quiet + fy + 1) * cell, 5 * cell, 5 * cell);
-ctx2d.fillStyle = "#0b0f17";
-ctx2d.fillRect(x + (quiet + fx + 2) * cell, y + (quiet + fy + 2) * cell, 3 * cell, 3 * cell);
+function drawQR(g, x, y, size, seed) {
+var n = 21, q = 2, step = size / (n + q * 2);
+g.fillStyle = "#fff"; g.fillRect(x, y, size, size);
+function finder(fx, fy) {
+g.fillStyle = "#0b0f17"; g.fillRect(x + (q + fx) * step, y + (q + fy) * step, 7 * step, 7 * step);
+g.fillStyle = "#fff"; g.fillRect(x + (q + fx + 1) * step, y + (q + fy + 1) * step, 5 * step, 5 * step);
+g.fillStyle = "#0b0f17"; g.fillRect(x + (q + fx + 2) * step, y + (q + fy + 2) * step, 3 * step, 3 * step);
 }
-drawFinder(0, 0);
-drawFinder(n - 7, 0);
-drawFinder(0, n - 7);
-var hash = 2166136261;
-for (var i = 0; seedText.length > i; i++) {
-hash = hash ^ seedText.charCodeAt(i);
-hash = Math.imul(hash, 16777619) >>> 0;
-}
-ctx2d.fillStyle = "#0b0f17";
-for (var row = 0; n > row; row++) {
-for (var col = 0; n > col; col++) {
-var inTopLeft = 8 > row && 8 > col;
-var inTopRight = 8 > row && col >= n - 8;
-var inBotLeft = row >= n - 8 && 8 > col;
-if (inTopLeft || inTopRight || inBotLeft) continue;
-var dark = false;
-if (row === 6) {
-dark = col % 2 === 0;
-} else if (col === 6) {
-dark = row % 2 === 0;
-} else if (row === n - 8 && col === 8) {
-dark = true;
-} else {
-var bitSeed = Math.imul((row * 31 + col * 17) ^ hash, 2654435761) >>> 0;
-dark = ((bitSeed >>> 28) & 1) === 1;
-}
-if (dark) {
-var px = Math.floor(x + (quiet + col) * cell);
-var py = Math.floor(y + (quiet + row) * cell);
-var pw = Math.ceil(cell);
-ctx2d.fillRect(px, py, pw, pw);
-}
+finder(0, 0); finder(n - 7, 0); finder(0, n - 7);
+var h = 2166136261;
+for (var i = 0; seed.length > i; i++) h = Math.imul(h ^ seed.charCodeAt(i), 16777619) >>> 0;
+g.fillStyle = "#0b0f17";
+for (var r = 0; n > r; r++) {
+for (var c = 0; n > c; c++) {
+if ((8 > r && 8 > c) || (8 > r && c >= n - 8) || (r >= n - 8 && 8 > c)) continue;
+var dark = r === 6 ? c % 2 === 0 : c === 6 ? r % 2 === 0 : (r === n - 8 && c === 8) ? true
+: (((Math.imul((r * 31 + c * 17) ^ h, 2654435761) >>> 28) & 1) === 1);
+if (dark) g.fillRect(Math.floor(x + (q + c) * step), Math.floor(y + (q + r) * step), Math.ceil(step), Math.ceil(step));
 }
 }
 }
 var labelCanvas = document.createElement("canvas");
-labelCanvas.width = 2048;
-labelCanvas.height = 1024;
+labelCanvas.width = 2048; labelCanvas.height = 1024;
 var lctx = labelCanvas.getContext("2d");
-function rebuildLabelTexture() {
-var w = labelCanvas.width;
-var h = labelCanvas.height;
+function buildLabel() {
+var w = labelCanvas.width, h = labelCanvas.height;
 var grad = lctx.createLinearGradient(0, 0, 0, h);
-grad.addColorStop(0, state.c.sleeveTop);
-grad.addColorStop(0.58, state.c.sleeveTop);
-grad.addColorStop(1, state.c.sleeveBot);
-lctx.fillStyle = grad;
-lctx.fillRect(0, 0, w, h);
-lctx.fillStyle = state.c.band;
-lctx.fillRect(0, 0, w, 112);
-lctx.fillStyle = "rgba(0,0,0,0.24)";
-lctx.fillRect(0, 112, w, 12);
-lctx.fillRect(0, h - 54, w, 54);
-var faces = new Array(512, 1536);
-faces.forEach(function (center) {
-var left = center - 290;
-lctx.fillStyle = "#0f172a";
-lctx.font = "800 54px system-ui, sans-serif";
+grad.addColorStop(0, state.c.top); grad.addColorStop(0.58, state.c.top); grad.addColorStop(1, state.c.bot);
+lctx.fillStyle = grad; lctx.fillRect(0, 0, w, h);
+lctx.fillStyle = state.c.band; lctx.fillRect(0, 0, w, 112);
+lctx.fillStyle = "rgba(0,0,0,0.24)"; lctx.fillRect(0, 112, w, 12); lctx.fillRect(0, h - 54, w, 54);
+var centers = new Array(512, 1536);
+centers.forEach(function (cx) {
+var left = cx - 290;
+lctx.fillStyle = "#0f172a"; lctx.font = "800 54px system-ui, sans-serif";
 lctx.fillText("+   POSITIVE", left, 76);
-lctx.fillStyle = "#ffffff";
-lctx.font = "800 72px system-ui, sans-serif";
+lctx.fillStyle = "#fff"; lctx.font = "800 72px system-ui, sans-serif";
 lctx.fillText(state.codeLabel, left, 310);
-lctx.fillStyle = "#f1f5f9";
-lctx.font = "700 54px ui-monospace, SFMono-Regular, Menlo, monospace";
+lctx.fillStyle = "#f1f5f9"; lctx.font = "700 54px ui-monospace, monospace";
 lctx.fillText(state.cellV.toFixed(2) + "V  " + state.cellMah + "mAh", left, 405);
-lctx.fillStyle = "rgba(226,232,240,0.9)";
-lctx.font = "600 36px ui-monospace, SFMono-Regular, Menlo, monospace";
+lctx.fillStyle = "rgba(226,232,240,0.9)"; lctx.font = "600 36px ui-monospace, monospace";
 lctx.fillText(state.a.short + " / " + state.e.short + " / " + state.c.short + " · " + state.whKg + " Wh/kg", left, 476);
-lctx.strokeStyle = "rgba(255,255,255,0.88)";
-lctx.lineWidth = 5;
+lctx.strokeStyle = "rgba(255,255,255,0.88)"; lctx.lineWidth = 5;
 lctx.strokeRect(left, 560, 390, 196);
-lctx.fillStyle = "#ffffff";
-lctx.font = "700 26px system-ui, sans-serif";
+lctx.fillStyle = "#fff"; lctx.font = "700 26px system-ui, sans-serif";
 lctx.fillText("CAUTION", left + 22, 608);
 lctx.font = "600 22px system-ui, sans-serif";
 lctx.fillText("DO NOT SHORT CIRCUIT", left + 22, 652);
 lctx.fillText("DO NOT CRUSH OR HEAT", left + 22, 690);
 lctx.fillText("USE SPECIFIED CHARGER", left + 22, 728);
-drawCrispQR(lctx, left + 412, 560, 196, state.codeLabel + "-" + state.cellV + "-" + state.cellMah);
+drawQR(lctx, left + 412, 560, 196, state.codeLabel + "-" + state.cellV + "-" + state.cellMah);
 });
 }
 function updateUI() {
 state = computeState();
-rebuildLabelTexture();
+buildLabel();
 getEl("massLabel").textContent = state.massG + " g";
 getEl("loadLabel").textContent = state.loadPerP.toFixed(1) + " A";
 getEl("hudModel").textContent = state.codeLabel + " · " + state.cellV.toFixed(2) + "V / " + state.cellMah + "mAh";
 getEl("hudPack").textContent = state.s + "S" + state.p + "P · " + (state.s * state.p).toLocaleString("vi-VN") + " cell";
-getEl("outV").textContent = formatVoltage(state.packV);
+getEl("outV").textContent = fmtV(state.packV);
 getEl("outAh").textContent = state.packAh.toFixed(1) + " Ah";
-getEl("outWh").textContent = formatEnergy(state.packWh);
+getEl("outWh").textContent = fmtWh(state.packWh);
 getEl("outTemp").textContent = state.tempC.toFixed(1) + " °C";
 var box = getEl("statusBox");
 box.className = "status " + state.level;
@@ -694,53 +332,32 @@ function applyPreset(key) {
 var p = PRESETS[key];
 if (!p) return;
 document.querySelectorAll("[data-preset]").forEach(function (b) {
-b.classList.toggle("selected", b.dataset.preset === key);
+b.classList.toggle("on", b.dataset.preset === key);
 });
-getEl("anode").value = p.anode;
-getEl("electrolyte").value = p.electrolyte;
-getEl("cathode").value = p.cathode;
-getEl("series").value = p.s;
-getEl("parallel").value = p.p;
-getEl("mass").value = p.mass;
+getEl("anode").value = p.anode; getEl("electrolyte").value = p.electrolyte;
+getEl("cathode").value = p.cathode; getEl("series").value = p.s;
+getEl("parallel").value = p.p; getEl("mass").value = p.mass;
 updateUI();
 }
 function renderSaved() {
 var list = getEl("savedList");
 list.innerHTML = "";
 if (!savedPacks.length) {
-var empty = document.createElement("div");
-empty.style.fontSize = "0.74rem";
-empty.style.color = "#4b5563";
-empty.textContent = '-- CHƯA CÓ BẢN GHI. BẤM "IN PHIẾU MẪU" --';
-list.appendChild(empty);
+list.textContent = '-- CHƯA CÓ BẢN GHI. BẤM "IN PHIẾU MẪU" --';
 return;
 }
 savedPacks.forEach(function (item, idx) {
-var row = document.createElement("div");
-row.className = "saved-item";
+var row = document.createElement("div"); row.className = "paper-row";
 var info = document.createElement("div");
-var strong = document.createElement("strong");
-strong.textContent = item.label;
-var span = document.createElement("span");
-span.textContent = item.summary;
-info.appendChild(strong);
-info.appendChild(document.createElement("br"));
-info.appendChild(span);
-var del = document.createElement("button");
-del.type = "button";
-del.className = "paper-del";
-del.textContent = "XÓA";
-del.addEventListener("click", function () {
-savedPacks.splice(idx, 1);
-renderSaved();
-});
-row.appendChild(info);
-row.appendChild(del);
-list.appendChild(row);
+var st = document.createElement("strong"); st.textContent = item.label;
+var sp = document.createElement("span"); sp.textContent = item.summary;
+info.appendChild(st); info.appendChild(document.createElement("br")); info.appendChild(sp);
+var del = document.createElement("button"); del.type = "button"; del.className = "del"; del.textContent = "XÓA";
+del.addEventListener("click", function () { savedPacks.splice(idx, 1); renderSaved(); });
+row.appendChild(info); row.appendChild(del); list.appendChild(row);
 });
 }
-var canvas = getEl("batteryCanvas");
-var ctx = canvas.getContext("2d");
+var canvas = getEl("batteryCanvas"), ctx = canvas.getContext("2d");
 function resize() {
 var dpr = window.devicePixelRatio || 1;
 canvas.width = Math.max(1, Math.floor(canvas.clientWidth * dpr));
@@ -752,202 +369,98 @@ ctx.imageSmoothingQuality = "high";
 resize();
 window.addEventListener("resize", resize);
 canvas.addEventListener("pointerdown", function (ev) {
-dragging = true;
-autoSpin = false;
-getEl("spinBtn").classList.remove("active");
-lastX = ev.clientX;
-lastY = ev.clientY;
+dragging = true; autoSpin = false; getEl("spinBtn").classList.remove("on");
+lastX = ev.clientX; lastY = ev.clientY;
 });
 window.addEventListener("pointermove", function (ev) {
 if (!dragging) return;
 spinAngle -= (ev.clientX - lastX) * 0.008;
 tilt = Math.max(0.12, Math.min(0.38, tilt + (ev.clientY - lastY) * 0.0018));
-lastX = ev.clientX;
-lastY = ev.clientY;
+lastX = ev.clientX; lastY = ev.clientY;
 });
-window.addEventListener("pointerup", function () {
-dragging = false;
-});
-function wrapUnit(v) {
-return ((v % 1) + 1) % 1;
-}
+window.addEventListener("pointerup", function () { dragging = false; });
+function wrap(v) { return ((v % 1) + 1) % 1; }
 var prevTime = performance.now();
 function drawFrame(now) {
 var dt = Math.min(0.05, (now - prevTime) / 1000);
 prevTime = now;
-if (autoSpin && !dragging) {
-spinAngle += dt * 0.45;
-}
-var target = opened ? 1 : 0;
-openLerp += (target - openLerp) * Math.min(1, dt * 6);
-var w = canvas.clientWidth;
-var h = canvas.clientHeight;
+if (autoSpin && !dragging) spinAngle += dt * 0.45;
+openLerp += ((opened ? 1 : 0) - openLerp) * Math.min(1, dt * 6);
+var w = canvas.clientWidth, h = canvas.clientHeight;
 ctx.clearRect(0, 0, w, h);
-var cx = w * 0.5;
-var bodyH = 256;
-var rx = 74 + (state.massG - 15) * 0.085;
-var ry = rx * tilt;
-var topY = h * 0.5 - bodyH * 0.43;
-var botY = topY + bodyH;
-var floorShadow = ctx.createRadialGradient(cx, botY + 26, rx * 0.25, cx, botY + 26, rx * 1.9);
-floorShadow.addColorStop(0, "rgba(0,0,0,0.76)");
-floorShadow.addColorStop(1, "rgba(0,0,0,0)");
-ctx.fillStyle = floorShadow;
-ctx.beginPath();
-ctx.ellipse(cx, botY + 26, rx * 1.9, ry * 2.0 + 18, 0, 0, Math.PI * 2);
-ctx.fill();
-var sleeveShift = openLerp * 116;
+var cx = w * 0.5, bodyH = 250, rx = 74 + (state.massG - 15) * 0.085, ry = rx * tilt;
+var topY = h * 0.5 - bodyH * 0.43, botY = topY + bodyH;
+var sh = ctx.createRadialGradient(cx, botY + 24, rx * 0.2, cx, botY + 24, rx * 1.9);
+sh.addColorStop(0, "rgba(0,0,0,0.75)"); sh.addColorStop(1, "rgba(0,0,0,0)");
+ctx.fillStyle = sh; ctx.beginPath();
+ctx.ellipse(cx, botY + 24, rx * 1.9, ry * 2 + 16, 0, 0, Math.PI * 2); ctx.fill();
+var shift = openLerp * 112;
 if (openLerp > 0.02) {
-var coreTop = topY + 26;
-var coreBot = botY - 4;
-var coreGrad = ctx.createLinearGradient(cx - rx * 0.86, 0, cx + rx * 0.86, 0);
-coreGrad.addColorStop(0, "#4b3621");
-coreGrad.addColorStop(0.28, "#b45309");
-coreGrad.addColorStop(0.46, "#f59e0b");
-coreGrad.addColorStop(0.74, "#78350f");
-coreGrad.addColorStop(1, "#27272a");
-ctx.fillStyle = coreGrad;
-ctx.fillRect(cx - rx * 0.86, coreTop, rx * 1.72, coreBot - coreTop);
-ctx.save();
-ctx.translate(cx, coreTop);
-ctx.scale(1, ry / rx);
-ctx.fillStyle = "#1f2937";
-ctx.beginPath();
-ctx.arc(0, 0, rx * 0.86, 0, Math.PI * 2);
-ctx.fill();
-for (var ring = 7; ring >= 1; ring--) {
-ctx.beginPath();
-ctx.arc(0, 0, rx * (ring * 0.11), 0, Math.PI * 2);
-ctx.strokeStyle = ring % 3 === 0 ? "#f8fafc" : (ring % 2 === 0 ? "#d97706" : "#94a3b8");
-ctx.lineWidth = 3.2;
-ctx.stroke();
+var cg = ctx.createLinearGradient(cx - rx * 0.86, 0, cx + rx * 0.86, 0);
+cg.addColorStop(0, "#4b3621"); cg.addColorStop(0.35, "#d97706"); cg.addColorStop(0.7, "#78350f"); cg.addColorStop(1, "#27272a");
+ctx.fillStyle = cg; ctx.fillRect(cx - rx * 0.86, topY + 26, rx * 1.72, botY - topY - 30);
+ctx.save(); ctx.translate(cx, topY + 26); ctx.scale(1, ry / rx);
+ctx.fillStyle = "#1f2937"; ctx.beginPath(); ctx.arc(0, 0, rx * 0.86, 0, Math.PI * 2); ctx.fill();
+for (var rg = 7; rg >= 1; rg--) {
+ctx.beginPath(); ctx.arc(0, 0, rx * rg * 0.11, 0, Math.PI * 2);
+ctx.strokeStyle = rg % 3 === 0 ? "#f8fafc" : (rg % 2 === 0 ? "#d97706" : "#94a3b8");
+ctx.lineWidth = 3; ctx.stroke();
 }
 ctx.restore();
 }
-var sTop = topY - sleeveShift;
-var sBot = botY - sleeveShift * 0.5;
-var cylH = sBot - sTop;
-var tw = labelCanvas.width;
-var th = labelCanvas.height;
-var xStart = Math.floor(cx - rx);
-var xEnd = Math.ceil(cx + rx);
-var centerU = 0.25 + spinAngle / (Math.PI * 2);
-for (var px = xStart; xEnd > px; px++) {
+var sTop = topY - shift, sBot = botY - shift * 0.5, cylH = sBot - sTop;
+var tw = labelCanvas.width, th = labelCanvas.height, centerU = 0.25 + spinAngle / (Math.PI * 2);
+for (var px = Math.floor(cx - rx); Math.ceil(cx + rx) > px; px++) {
 var nx = (px - cx) / rx;
 if (Math.abs(nx) >= 1) continue;
-var nxNext = Math.min(1, (px + 1 - cx) / rx);
-var theta0 = Math.asin(nx);
-var theta1 = Math.asin(nxNext);
-var curveY = Math.cos(theta0) * ry;
-var u0 = wrapUnit(centerU + theta0 / (Math.PI * 2));
-var u1 = wrapUnit(centerU + theta1 / (Math.PI * 2));
-var du = u1 - u0;
-if (0 > du) du += 1;
-var sx = u0 * tw;
-var sw = Math.max(0.5, du * tw);
-if (sx + sw > tw) {
-sw = tw - sx;
-}
-var drawY = sTop + curveY;
-ctx.drawImage(labelCanvas, sx, 0, sw, th, px, drawY, 1.35, cylH);
-var nz = Math.cos(theta0);
-var darkAlpha = (1 - Math.pow(nz, 0.72)) * 0.66;
-ctx.fillStyle = "rgba(0,0,0," + darkAlpha.toFixed(3) + ")";
-ctx.fillRect(px, drawY, 1.35, cylH);
+var t0 = Math.asin(nx), t1 = Math.asin(Math.min(1, (px + 1 - cx) / rx));
+var u0 = wrap(centerU + t0 / (Math.PI * 2)), u1 = wrap(centerU + t1 / (Math.PI * 2));
+var du = u1 - u0; if (0 > du) du += 1;
+var sx = u0 * tw, sw = Math.max(0.5, Math.min(tw - sx, du * tw));
+var dy = sTop + Math.cos(t0) * ry;
+ctx.drawImage(labelCanvas, sx, 0, sw, th, px, dy, 1.35, cylH);
+ctx.fillStyle = "rgba(0,0,0," + ((1 - Math.pow(Math.cos(t0), 0.72)) * 0.65).toFixed(3) + ")";
+ctx.fillRect(px, dy, 1.35, cylH);
 var spec = Math.exp(-Math.pow((nx + 0.34) / 0.16, 2)) * 0.24;
-if (spec > 0.008) {
-ctx.fillStyle = "rgba(255,255,255," + spec.toFixed(3) + ")";
-ctx.fillRect(px, drawY, 1.35, cylH);
+if (spec > 0.008) { ctx.fillStyle = "rgba(255,255,255," + spec.toFixed(3) + ")"; ctx.fillRect(px, dy, 1.35, cylH); }
+ctx.fillStyle = "rgba(10,15,26,0.5)"; ctx.fillRect(px, dy + 28, 1.35, 5);
 }
-ctx.fillStyle = "rgba(10,15,26,0.5)";
-ctx.fillRect(px, drawY + 28, 1.35, 5);
-ctx.fillStyle = "rgba(255,255,255,0.24)";
-ctx.fillRect(px, drawY + 33, 1.35, 2);
-}
-ctx.beginPath();
-ctx.ellipse(cx, sBot, rx, ry, 0, 0, Math.PI);
-ctx.strokeStyle = "#cbd5e1";
-ctx.lineWidth = 4;
-ctx.stroke();
-ctx.fillStyle = state.c.sleeveTop;
-ctx.beginPath();
-ctx.ellipse(cx, sTop, rx, ry, 0, 0, Math.PI * 2);
-ctx.fill();
-ctx.fillStyle = "#f1f5f9";
-ctx.beginPath();
-ctx.ellipse(cx, sTop, rx * 0.85, ry * 0.85, 0, 0, Math.PI * 2);
-ctx.fill();
+ctx.beginPath(); ctx.ellipse(cx, sBot, rx, ry, 0, 0, Math.PI);
+ctx.strokeStyle = "#cbd5e1"; ctx.lineWidth = 4; ctx.stroke();
+ctx.fillStyle = state.c.top; ctx.beginPath(); ctx.ellipse(cx, sTop, rx, ry, 0, 0, Math.PI * 2); ctx.fill();
+ctx.fillStyle = "#f1f5f9"; ctx.beginPath(); ctx.ellipse(cx, sTop, rx * 0.85, ry * 0.85, 0, 0, Math.PI * 2); ctx.fill();
 ctx.fillStyle = "#1e293b";
 for (var v = 0; 3 > v; v++) {
-var va = -spinAngle * (Math.PI * 2) + (v * Math.PI * 2) / 3;
-var vx = cx + Math.cos(va) * rx * 0.62;
-var vy = sTop + Math.sin(va) * ry * 0.62;
-ctx.beginPath();
-ctx.ellipse(vx, vy, 5.2, Math.max(2.0, 5.2 * tilt), 0, 0, Math.PI * 2);
-ctx.fill();
+var va = -spinAngle * Math.PI * 2 + (v * Math.PI * 2) / 3;
+ctx.beginPath(); ctx.ellipse(cx + Math.cos(va) * rx * 0.62, sTop + Math.sin(va) * ry * 0.62, 5, Math.max(2, 5 * tilt), 0, 0, Math.PI * 2); ctx.fill();
 }
-var capRx = rx * 0.34;
-var capRy = ry * 0.34;
-var capH = 11;
-ctx.fillStyle = "rgba(15,23,42,0.28)";
-ctx.beginPath();
-ctx.ellipse(cx, sTop + 1.5, capRx * 1.12, capRy * 1.12, 0, 0, Math.PI * 2);
-ctx.fill();
-var sideGrad = ctx.createLinearGradient(cx - capRx, 0, cx + capRx, 0);
-sideGrad.addColorStop(0, "#475569");
-sideGrad.addColorStop(0.28, "#f8fafc");
-sideGrad.addColorStop(0.62, "#94a3b8");
-sideGrad.addColorStop(1, "#334155");
-ctx.fillStyle = sideGrad;
-ctx.beginPath();
+var capRx = rx * 0.34, capRy = ry * 0.34, capH = 11;
+var sg = ctx.createLinearGradient(cx - capRx, 0, cx + capRx, 0);
+sg.addColorStop(0, "#475569"); sg.addColorStop(0.3, "#f8fafc"); sg.addColorStop(0.65, "#94a3b8"); sg.addColorStop(1, "#334155");
+ctx.fillStyle = sg; ctx.beginPath();
 ctx.ellipse(cx, sTop, capRx, capRy, 0, 0, Math.PI);
 ctx.lineTo(cx - capRx, sTop - capH);
 ctx.ellipse(cx, sTop - capH, capRx, capRy, 0, Math.PI, 0, true);
-ctx.closePath();
-ctx.fill();
-var topGrad = ctx.createLinearGradient(cx - capRx, sTop - capH - capRy, cx + capRx, sTop - capH + capRy);
-topGrad.addColorStop(0, "#e2e8f0");
-topGrad.addColorStop(0.45, "#f8fafc");
-topGrad.addColorStop(1, "#94a3b8");
-ctx.fillStyle = topGrad;
-ctx.beginPath();
-ctx.ellipse(cx, sTop - capH, capRx, capRy, 0, 0, Math.PI * 2);
-ctx.fill();
-ctx.strokeStyle = "rgba(71,85,105,0.45)";
-ctx.lineWidth = 1;
-ctx.stroke();
-if (loadActive || state.level === "danger") {
-var glowAlpha = state.level === "danger" ? 0.3 : Math.min(0.26, state.loadPerP * 0.012);
-var thermal = ctx.createRadialGradient(cx, (sTop + sBot) * 0.5, rx * 0.3, cx, (sTop + sBot) * 0.5, rx * 2.05);
-thermal.addColorStop(0, state.level === "danger" ? "rgba(239,68,68," + glowAlpha + ")" : "rgba(56,189,248," + glowAlpha + ")");
-thermal.addColorStop(1, "rgba(0,0,0,0)");
-ctx.fillStyle = thermal;
-ctx.fillRect(0, 0, w, h);
-}
+ctx.closePath(); ctx.fill();
+ctx.fillStyle = "#e2e8f0"; ctx.beginPath(); ctx.ellipse(cx, sTop - capH, capRx, capRy, 0, 0, Math.PI * 2); ctx.fill();
 requestAnimationFrame(drawFrame);
 }
-document.querySelectorAll("[data-preset]").forEach(function (btn) {
-btn.addEventListener("click", function () {
-applyPreset(btn.dataset.preset);
+document.querySelectorAll("[data-preset]").forEach(function (b) {
+b.addEventListener("click", function () { applyPreset(b.dataset.preset); });
 });
-});
-var inputIds = new Array("anode", "electrolyte", "cathode", "series", "parallel", "mass", "load");
-inputIds.forEach(function (id) {
+new Array("anode", "electrolyte", "cathode", "series", "parallel", "mass", "load").forEach(function (id) {
 getEl(id).addEventListener("input", updateUI);
 getEl(id).addEventListener("change", updateUI);
 });
-getEl("explodeBtn").addEventListener("click", function () {
-opened = !opened;
-getEl("explodeBtn").classList.toggle("active", opened);
-getEl("explodeBtn").textContent = opened ? "ĐÓNG VỎ MÀNG CO" : "MỞ VỎ XEM LÕI";
+getEl("openBtn").addEventListener("click", function () {
+opened = !opened; getEl("openBtn").classList.toggle("on", opened);
+getEl("openBtn").textContent = opened ? "ĐÓNG VỎ MÀNG CO" : "MỞ VỎ XEM LÕI";
 });
 getEl("spinBtn").addEventListener("click", function () {
-autoSpin = !autoSpin;
-getEl("spinBtn").classList.toggle("active", autoSpin);
+autoSpin = !autoSpin; getEl("spinBtn").classList.toggle("on", autoSpin);
 });
 getEl("loadBtn").addEventListener("click", function () {
-loadActive = !loadActive;
-getEl("loadBtn").classList.toggle("load-on", loadActive);
+loadActive = !loadActive; getEl("loadBtn").classList.toggle("hot", loadActive);
 getEl("loadBtn").textContent = loadActive ? "NGẮT XẢ TẢI" : "BẬT XẢ TẢI";
 updateUI();
 });
@@ -955,11 +468,10 @@ getEl("saveBtn").addEventListener("click", function () {
 var st = computeState();
 savedPacks.unshift({
 label: st.codeLabel + " (" + st.s + "S" + st.p + "P)",
-summary: formatVoltage(st.packV) + " · " + formatEnergy(st.packWh) + " · " + st.whKg + " Wh/kg"
+summary: fmtV(st.packV) + " · " + fmtWh(st.packWh) + " · " + st.whKg + " Wh/kg"
 });
 renderSaved();
 });
 applyPreset("nmc");
 requestAnimationFrame(drawFrame);
-
-
+</script>
