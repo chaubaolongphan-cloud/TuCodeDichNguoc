@@ -1,0 +1,42 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v11.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v11.0": {
+      "TuCodeDichNguoc/1.0.0": {
+        "dependencies": {
+          "Iced": "1.22.0"
+        },
+        "runtime": {
+          "TuCodeDichNguoc.dll": {}
+        }
+      },
+      "Iced/1.22.0": {
+        "runtime": {
+          "lib/netstandard2.1/Iced.dll": {
+            "assemblyVersion": "1.22.0.0",
+            "fileVersion": "1.22.0.0",
+            "localPath": "Iced.dll"
+          }
+        }
+      }
+    }
+  },
+  "libraries": {
+    "TuCodeDichNguoc/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "Iced/1.22.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-CeaiTnTfk+Ur9K4ulE6ugMRs/qL1FyhntJuBR0myBxYAUtptNjoMR1kZgMsSgfsWTXEPjUG7b2CJyGXMyuba4Q==",
+      "path": "iced/1.22.0",
+      "hashPath": "iced.1.22.0.nupkg.sha512"
+    }
+  }
+}
